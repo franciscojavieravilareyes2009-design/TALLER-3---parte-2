@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto B - Jugadores Pro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #e65100;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .grupo-entrada {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ffb74d;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #ff5722;
+            box-shadow: 0 0 8px rgba(255, 87, 34, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(255, 87, 34, 0.2);
+        }
+
+        button:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(234, 238, 7, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #resultado {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 30px; /* Evita que el contenedor salte al mostrar el texto */
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Categorización de Jugadores</h2>
+
+        <div class="grupo-entrada">
+            <input type="number" id="puntaje" min="1" max="3" placeholder="Ingrese un puntaje (1 al 3)" autocomplete="off">
+        </div>
+
+        <button onclick="clasificarJugador()">
+            Ver Categoría
+        </button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        const inputPuntaje = document.getElementById("puntaje");
+        const resultado = document.getElementById("resultado");
+
+        // 1. Escuchar la tecla "Enter" para procesar el puntaje directamente
+        inputPuntaje.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                clasificarJugador();
+            }
+        });
+
+        // 2. Limpiar el resultado si el usuario borra el campo
+        inputPuntaje.addEventListener("input", function() {
+            if (this.value === "") {
+                resultado.innerHTML = "";
+            }
+        });
+
+        // 3. Función principal de clasificación
+        function clasificarJugador() {
+            let valor = inputPuntaje.value.trim();
+            
+            // Validación de campo vacío
+            if (valor === "") {
+                resultado.innerHTML = "Por favor, ingrese un número";
+                resultado.style.color = "#d32f2f";
+                return;
+            }
+
+            let puntaje = parseInt(valor);
+
+            // Estructura Switch optimizada
+            switch(puntaje) {
+                case 1:
+                    resultado.innerHTML = " Principiante";
+                    resultado.style.color = "#2e7d32"; // Verde más oscuro y legible
+                    break;
+
+                case 2:
+                    resultado.innerHTML = " Pro";
+                    resultado.style.color = "#1565c0"; // Azul más corporativo
+                    break;
+
+                case 3:
+                    resultado.innerHTML = " Maestro";
+                    resultado.style.color = "#6a1b9a"; // Púrpura elegante
+                    break;
+
+                default:
+                    resultado.innerHTML = " Puntaje no válido (Solo 1, 2 o 3)";
+                    resultado.style.color = "#c62828"; // Rojo de alerta
+            }
+        }
+    </script>
+
+</body>
+</html>

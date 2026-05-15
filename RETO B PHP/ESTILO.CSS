@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #0d0e15, #1a1c29);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.tarjeta-control {
+    background: #1e2230;
+    width: 320px;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #32384e;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    color: #ffffff;
+}
+
+.tarjeta-control h2 {
+    margin-top: 0;
+    font-size: 22px;
+    color: #8a99ad;
+    letter-spacing: 0.5px;
+}
+
+.tarjeta-control p {
+    font-size: 14px;
+    color: #63758d;
+}
+
+.grupo-entrada {
+    margin: 25px 0;
+}
+
+input {
+    width: 85%;
+    padding: 12px;
+    background: #151824;
+    border: 2px solid #2b3046;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #ffffff;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #6366f1;
+}
+
+button {
+    width: 93%;
+    padding: 12px;
+    background: #6366f1;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.txt-resultado {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #4ade80; /* Color verde éxito predeterminado */
+    min-height: 24px;
+}
